@@ -61,13 +61,13 @@
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
     "is-ci": "^4.1.0",
-    "lint-staged": "^17.6.3",
+    "lint-staged": "^17.7.0",
     "typescript": "^6.0.3",
     "unplugin-vue": "^8.0.1",
-    "vite-plus": "^1.8.0",
+    "vite-plus": "^1.9.0",
     "vue": "^3.5.46",
-    "vue-tsc": "^3.3.14",
-    "wrangler": "^4.169.0"
+    "vue-tsc": "^3.4.0",
+    "wrangler": "^4.171.0"
   },
   "peerDependencies": {
     "ping.js": "^0.3.0",

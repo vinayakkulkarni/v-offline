@@ -3,8 +3,11 @@ updates:
   - package-ecosystem: npm
     versioning-strategy: increase
     directory: '/'
-    # TypeScript 7 is held: vue-tsc and vp pack need the TypeScript 7.1
-    # API. Remove this ignore when both support TypeScript 7.
+    # TypeScript 7 is held (latest working: 6.0.3). TS 7.0 dropped the
+    # `typescript/lib/tsc` subpath that vue-tsc loads, so `vue-tsc --noEmit`
+    # dies with ERR_PACKAGE_PATH_NOT_EXPORTED on 7.0.2; the TS 7.1 compiler
+    # API that Vue Language Tools needs is still only in 7.1.1-rc.
+    # Re-check: https://github.com/vuejs/language-tools/releases
     ignore:
       - dependency-name: typescript
         versions: ['>=7']
@@ -33,7 +36,7 @@ updates:
   - package-ecosystem: npm
     versioning-strategy: increase
     directory: '/example'
-    # Same TypeScript 7 hold as the root entry above.
+    # Same TypeScript 7 hold as the root entry above (vue-tsc needs the TS 7.1 API).
     ignore:
       - dependency-name: typescript
         versions: ['>=7']

@@ -2,13 +2,11 @@ name: 'Doctor'
 
 on:
   workflow_call:
-    secrets:
-      DOCTOR_API_KEY:
-        description: 'API key for pushing scores to app.the-doctor.report'
-        required: false
 
 permissions:
   contents: read
+  # GitHub OIDC token → keyless push to the-doctor.report (GitHub App preflight)
+  id-token: write
   # pr-comment: true posts the doctor report on the pull request.
   pull-requests: write
 
@@ -28,7 +26,7 @@ jobs:
           preset: recommended
           threshold: ${{ vars.DOCTOR_THRESHOLD || '70' }}
           fail-on: error
-          api-key: ${{ secrets.DOCTOR_API_KEY }}
+          push: auto
           project: ${{ github.repository }}
           pr-comment: true
           comment-mode: both
